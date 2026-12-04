@@ -1,0 +1,41 @@
+/* Blog listing and article extras. Cards, grid and article typography live in app/lr.css. */
+
+/* a shorter hero than the service pages, so articles are visible sooner */
+.lr .blog-index .hero.page{height:auto;min-height:0;max-height:none}
+.lr .blog-index .hero.page .stage{height:auto}
+.lr .blog-index .hero.page .hero-body{height:auto;min-height:min(560px,68svh);justify-content:center;padding-block:120px 56px}
+.lr .blog-index .hero.page .title{font-size:clamp(2.1rem,4.4vw,3.8rem)}
+
+.lr .blog-list{padding-block:clamp(48px,6vw,88px) var(--space)}
+
+.lr .blog-feature{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--surface);border-radius:var(--r-l);overflow:hidden;transition:box-shadow .45s}
+.lr .blog-feature:hover{box-shadow:var(--shadow)}
+.lr .blog-feature-img{position:relative;align-self:center;aspect-ratio:16/9;overflow:hidden;background:var(--surface)}
+.lr .blog-feature-img img{object-fit:contain;transition:transform .9s var(--ease)}
+.lr .blog-feature:hover .blog-feature-img img{transform:scale(1.04)}
+.lr .blog-feature-body{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;padding:clamp(24px,4vw,60px)}
+.lr .blog-feature-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font:500 13px/1.3 var(--sans);color:var(--muted)}
+.lr .blog-feature-meta b{padding:6px 12px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.lr .blog-feature h2{font-size:clamp(1.5rem,2.6vw,2.4rem)}
+.lr .blog-feature-text{color:var(--muted);font-size:1.05rem;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.lr .blog-feature:hover .textlink{color:var(--accent)}
+
+.lr .blog-bar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin:clamp(56px,7vw,96px) 0 clamp(24px,3vw,36px);padding-bottom:18px;border-bottom:1px solid var(--line)}
+.lr .blog-bar h2{font-size:clamp(1.6rem,2.8vw,2.4rem)}
+.lr .blog-bar p{color:var(--muted);font-size:.95rem}
+
+/* article banners carry text, so show them whole rather than cropping */
+.lr .blog-index .post-img,.lr .blog-related .post-img{aspect-ratio:16/9;background:var(--surface)}
+.lr .blog-index .post-img img,.lr .blog-related .post-img img{object-fit:contain}
+.lr .blog-cover img{object-fit:contain}
+.lr .blog-cover{background:var(--surface)}
+
+/* article page */
+.lr .blog-post{padding:clamp(110px,15vh,160px) var(--pad) var(--space)}
+.lr .blog-post .crumb{display:flex;min-width:0}
+.lr .blog-related{padding-top:0}
+.lr .blog-related .blog-bar{margin-top:0}
+.lr .blog-state{max-width:640px;margin-inline:auto;text-align:center;min-height:70svh;padding:180px var(--pad) 80px;color:var(--muted)}
+.lr .blog-state h1{font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--ink);margin-bottom:16px}
+
+@media (max-width:900px){.lr .blog-feature{grid-template-columns:minmax(0,1fr)}.lr .blog-feature-body{padding-top:20px}}

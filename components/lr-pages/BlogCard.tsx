@@ -3,7 +3,9 @@ import Image from "next/image";
 import type { PostCard } from "@/lib/posts";
 
 // Card for the /blog listing. Data comes from the admin dashboard (lib/posts.ts).
-export default function BlogCard({ post }: { post: PostCard }) {
+// Pass reveal={false} inside a Suspense boundary that also holds the page's main content: the
+// scroll animation can otherwise style the card before React has hydrated it.
+export default function BlogCard({ post, reveal = true }: { post: PostCard; reveal?: boolean }) {
   const formattedDate = new Date(post.published_at).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "long",
@@ -12,7 +14,7 @@ export default function BlogCard({ post }: { post: PostCard }) {
   });
 
   return (
-    <Link href={`/blog/${post.slug}`} className="post blog-card" data-reveal>
+    <Link href={`/blog/${post.slug}`} className="post blog-card" data-reveal={reveal ? true : undefined}>
       <div className="post-img">
         {post.featured_image_url ? (
           <Image
