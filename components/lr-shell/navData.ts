@@ -31,7 +31,7 @@ export const COMPANY: NavItem[] = [
   { title: 'Company Overview & Mission', desc: 'Our multidisciplinary model uniting advisory, BIM engineering, software, and talent.', href: '/#about' },
   { title: 'Global Footprint (UK · US · Middle East · India)', desc: 'Synchronized onshore strategy paired with 24/7 India technical delivery hubs.', href: '/#about' },
   { title: 'Executive Leadership', desc: 'Practice leads and managing directors across our four operating theaters.', href: '/#about' },
-  { title: 'Alliances & Governance', desc: 'Autodesk, Azure, AWS, ISO 27001, ISO 19650, and CQC/HIPAA frameworks.', href: '/#about' },
+  { title: 'Alliances & Partners', desc: 'Autodesk, Azure, AWS, ISO 27001, ISO 19650, and CQC/HIPAA frameworks.', href: '/#about' },
 ];
 
 export const REGIONS = ['Global', 'UK', 'USA', 'Middle East', 'India'];
