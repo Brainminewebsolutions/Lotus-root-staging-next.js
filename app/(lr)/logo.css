@@ -1,0 +1,11 @@
+/* The original Lotus Roots logo (public/LRT-logo.webp, as on the live site). Its gold lettering needs
+   the dark tile to stay readable on the light header and footer. */
+.lr .brand img.brand-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: none;
+  padding: 2px;
+  border-radius: 10px;
+  background: #111827;
+}

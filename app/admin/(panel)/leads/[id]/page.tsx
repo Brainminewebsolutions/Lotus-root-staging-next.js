@@ -13,7 +13,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
   if (!UUID_RE.test(id)) notFound();
 
   const lead = await queryOne<{
-    id: string; created_at: string; form_name: string; name: string; email: string; phone: string; message: string;
+    id: string; created_at: string; form_name: string; name: string; email: string; phone: string; company?: string; message: string;
     page_title: string; page_url: string; referrer: string; device: string; ip: string;
   }>("SELECT * FROM leads WHERE id = ?", [id]);
   if (!lead) notFound();
@@ -37,8 +37,9 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
     ["Name", lead.name || "—"],
     ["Email", lead.email ? <a href={`mailto:${lead.email}`}>{lead.email}</a> : "—"],
     ["Phone", lead.phone ? <a href={`tel:${lead.phone.replace(/[^0-9+]/g, "")}`}>{lead.phone}</a> : "—"],
+    ["Company", lead.company || "—"],
     ["Message", lead.message || "—"],
-    ["Page", lead.page_title || "—"],
+    ["Service / page", lead.page_title || "—"],
     ["Page URL", link(lead.page_url)],
     ["Came from", lead.referrer ? link(lead.referrer) : "Direct / unknown"],
     ["Device", lead.device || "—"],

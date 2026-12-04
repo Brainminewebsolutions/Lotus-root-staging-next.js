@@ -1,6 +1,5 @@
-'use client';
 
-import ServicePageTemplate from '@/components/ServicePageTemplate';
+import ServicePageTemplate from '@/components/lr-pages/ServicePageTemplate';
 import { Building, Layers, Globe2, Settings, Users, Leaf, Zap, Award, Target, Pencil, Database, Code2, GraduationCap } from 'lucide-react';
 
 export default function DigitalEngineeringContent() {

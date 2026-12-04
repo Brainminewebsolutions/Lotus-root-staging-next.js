@@ -1,0 +1,4 @@
+/* Contact reuses the home page hero, quick tiles and contact block; only the hero is shorter,
+   so the tiles show on the first screen. */
+.lr .hero.ct-hero { height: 78svh; min-height: 560px; max-height: 760px; }
+@media (max-width: 760px) { .lr .hero.ct-hero { height: auto; min-height: 580px; } .lr .ct-hero .stage { min-height: inherit; } .lr .ct-hero .hero-body { min-height: 564px; } }

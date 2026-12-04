@@ -1,0 +1,29 @@
+.lr .jobs{display:grid;gap:var(--gap)}
+.lr .job{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;transition:transform .45s var(--ease),box-shadow .35s}
+.lr .job:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.lr .job>div{flex:1 1 380px;min-width:0}
+.lr .job p{margin-top:8px}
+.lr .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lr .tags li{padding:6px 12px;border-radius:99px;background:var(--bg);font-size:13px;color:var(--ink-2)}
+.lr .jobs-empty{text-align:center}
+.lr .job-head{padding-top:clamp(110px,15vh,150px);padding-bottom:32px}
+.lr .job-head h1{font-size:clamp(2rem,4.4vw,3.4rem);margin-top:14px}
+.lr .job-head .back{font-size:14px;color:var(--muted)}
+.lr .job-head .back:hover{color:var(--accent)}
+.lr .job-head .tags li{background:var(--surface)}
+.lr .job-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--gap);align-items:start}
+.lr .job-body h2{font-size:1.35rem;margin-bottom:12px}
+.lr .job-body h2:not(:first-child){margin-top:32px}
+.lr .job-body p{margin-top:10px;color:var(--ink-2)}
+.lr .job-body ul{list-style:disc;padding-left:20px;margin-top:10px;color:var(--ink-2)}
+.lr .job-body li+li{margin-top:6px}
+.lr .apply{scroll-margin-top:100px}
+.lr .apply .field input[type="file"]{height:auto;padding-block:14px;font-size:14px}
+.lr .consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted)}
+.lr .consent input{margin-top:4px;accent-color:var(--accent)}
+.lr form.apply .err{margin:0}
+.lr form.apply .err:empty{margin-top:-16px}
+.lr .apply .btn:disabled{opacity:.6;cursor:wait}
+.lr .apply-done{text-align:center}
+.lr .apply-narrow{max-width:860px}
+@media (max-width:1020px){.lr .job-grid{grid-template-columns:1fr}}

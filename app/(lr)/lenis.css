@@ -1,0 +1,12 @@
+/* Lenis does the easing itself (components/SmoothScroll.tsx) */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+/* Next keeps the previous route in the DOM, hidden, after client-side navigation. When the only
+   .lr wrapper is a hidden one, give pages on the old shell their own body colours back
+   (same values as app/globals.css). */
+body:has(> .lr[style*="display: none"]):not(:has(> .lr:not([style*="display: none"]))) {
+  background: #111827;
+  color: #ffffff;
+}

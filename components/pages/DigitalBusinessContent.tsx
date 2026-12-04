@@ -1,6 +1,5 @@
-'use client';
 
-import ServicePageTemplate from '@/components/ServicePageTemplate';
+import ServicePageTemplate from '@/components/lr-pages/ServicePageTemplate';
 import { Search, TrendingUp, Target, BarChart3, Users, Globe, Zap, Award, Megaphone } from 'lucide-react';
 
 export default function DigitalBusinessContent() {

@@ -1,0 +1,5 @@
+/* No hero on the portfolio: a compact heading, then straight into the work. */
+.lr .proj-top { padding-top: clamp(112px, 11vw, 148px); }
+.lr .proj-top .head { margin-bottom: clamp(28px, 3.5vw, 48px); }
+.lr .proj-top h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.04; letter-spacing: -.03em; margin-top: 10px; }
+.lr .proj-top h1 em { font-style: normal; color: var(--accent); }

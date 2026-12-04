@@ -452,3 +452,13 @@ export const projects: Project[] = [
     status: "Completed"
   }
 ];
+
+/** URL slug for a project, e.g. "01-new-parliament-building". */
+export function projectSlug(p: Project): string {
+  const words = p.title
+    .toLowerCase()
+    .replace(/['\u2019]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return `${String(p.id).padStart(2, "0")}-${words}`;
+}

@@ -1,6 +1,5 @@
-'use client';
 
-import ServicePageTemplate from '@/components/ServicePageTemplate';
+import ServicePageTemplate from '@/components/lr-pages/ServicePageTemplate';
 import { Users, UserCheck, Briefcase, Award, TrendingUp, Zap, Target, Clock } from 'lucide-react';
 
 export default function TalentCapabilityBuildingContent() {

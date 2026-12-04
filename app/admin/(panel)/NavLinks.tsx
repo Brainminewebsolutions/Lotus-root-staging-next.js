@@ -38,6 +38,19 @@ const ICONS: Record<string, React.ReactNode> = {
       <path d="M6.2 5.5h11.6l2.7 8v5a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3.5 18.5v-5z" />
     </>
   ),
+  jobs: (
+    <>
+      <rect x="3.5" y="7.5" width="17" height="12.5" rx="2" />
+      <path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3.5 13h17" />
+    </>
+  ),
+  applications: (
+    <>
+      <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-10z" />
+      <circle cx="12" cy="11.5" r="2.2" />
+      <path d="M8.5 17.5a3.6 3.6 0 0 1 7 0" />
+    </>
+  ),
   account: (
     <>
       <circle cx="12" cy="8.5" r="4" />
@@ -71,6 +84,8 @@ export default function NavLinks({ isAdmin }: { isAdmin: boolean }) {
       ? [
           { href: "/admin/users/", label: "Users", icon: "users", active: pathname.startsWith("/admin/users") },
           { href: "/admin/leads/", label: "Leads", icon: "leads", active: pathname.startsWith("/admin/leads") },
+          { href: "/admin/jobs/", label: "Job listings", icon: "jobs", active: pathname.startsWith("/admin/jobs") },
+          { href: "/admin/applications/", label: "Job applications", icon: "applications", active: pathname.startsWith("/admin/applications") },
         ]
       : []),
     { href: "/admin/account/", label: "My account", icon: "account", active: pathname.startsWith("/admin/account") },

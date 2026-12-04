@@ -1,6 +1,5 @@
-'use client';
 
-import ServicePageTemplate from '@/components/ServicePageTemplate';
+import ServicePageTemplate from '@/components/lr-pages/ServicePageTemplate';
 import { Shield, Lock, Eye, AlertTriangle, TrendingUp, CheckCircle, Users, Globe, Zap, Target, Award } from 'lucide-react';
 
 export default function DigitalSecurityContent() {

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
-import { count, query, toIso } from "@/lib/db";
+import { count, isMissingColumnError, query, toIso } from "@/lib/db";
 import Pagination, { PAGE_SIZE, pageParam } from "../Pagination";
 import DeleteLeadButton from "./DeleteLeadButton";
 import LeadsBulkForm from "./LeadsBulkForm";
@@ -24,7 +24,7 @@ function nextDay(day: string): string {
 }
 
 type LeadRow = {
-  id: string; created_at: string; form_name: string; name: string; email: string; phone: string; page_title: string; page_url: string;
+  id: string; created_at: string; form_name: string; name: string; email: string; phone: string; company?: string; page_title: string; page_url: string;
 };
 
 const formatDate = (value: string) =>
@@ -60,14 +60,18 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
   let total = 0;
   let error: { message: string } | null = null;
   try {
-    [leads, total] = await Promise.all([
+    const list = (cols: string) =>
       query<LeadRow>(
-        `SELECT id, created_at, form_name, name, email, phone, page_title, page_url FROM leads ${clause}
+        `SELECT ${cols} FROM leads ${clause}
           ORDER BY created_at DESC, id ASC LIMIT ? OFFSET ?`,
         [...args, PAGE_SIZE, (page - 1) * PAGE_SIZE],
-      ),
-      count(`SELECT COUNT(*) AS n FROM leads ${clause}`, args),
-    ]);
+      );
+    const rows = await list("id, created_at, form_name, name, email, phone, company, page_title, page_url").catch((err) => {
+      if (!isMissingColumnError(err)) throw err; // company column not added yet (database/migrate-leads-company.sql)
+      return list("id, created_at, form_name, name, email, phone, page_title, page_url");
+    });
+    leads = rows;
+    total = await count(`SELECT COUNT(*) AS n FROM leads ${clause}`, args);
   } catch (err) {
     console.error("[admin leads]", err);
     error = { message: "database error - check that database/mysql.sql (MySQL) or database/postgres.sql (Postgres) was run." };
@@ -130,8 +134,8 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
                 </th>
                 <th>Name</th>
                 <th>Contact</th>
-                <th>Form</th>
-                <th>Page</th>
+                <th>Company</th>
+                <th>Service / page</th>
                 <th>Received</th>
                 <th style={{ width: 120 }}>
                   <span className={styles.srOnly}>Actions</span>
@@ -163,8 +167,8 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
                       )}
                     </div>
                   </td>
-                  <td data-label="Form">{lead.form_name}</td>
-                  <td data-label="Page">
+                  <td data-label="Company">{lead.company || "—"}</td>
+                  <td data-label="Service / page">
                     {lead.page_url ? (
                       <a href={lead.page_url} target="_blank" rel="noopener" className={styles.cellLink}>
                         {lead.page_title || lead.page_url}

@@ -181,6 +181,7 @@ export function toIso(value: string | Date | null | undefined): string | null {
 const codeOf = (err: unknown) => (err as { code?: string })?.code;
 
 export const isDuplicateError = (err: unknown) => codeOf(err) === "ER_DUP_ENTRY" || codeOf(err) === "23505";
+export const isMissingColumnError = (err: unknown) => codeOf(err) === "ER_BAD_FIELD_ERROR" || codeOf(err) === "42703";
 export const isMissingTableError = (err: unknown) => codeOf(err) === "ER_NO_SUCH_TABLE" || codeOf(err) === "42P01";
 
 // Friendly message instead of a stack trace when the database is unreachable

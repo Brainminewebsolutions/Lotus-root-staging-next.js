@@ -1,6 +1,5 @@
-'use client';
 
-import ServicePageTemplate from '@/components/ServicePageTemplate';
+import ServicePageTemplate from '@/components/lr-pages/ServicePageTemplate';
 import { Bot, Brain, Cpu, BarChart3, TrendingUp, Zap, Users, Target, Award } from 'lucide-react';
 
 export default function TechnologyDevelopmentContent() {
