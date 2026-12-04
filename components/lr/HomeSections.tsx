@@ -11,7 +11,7 @@ export function HomeHero() {
       <div className="stage">
         <div className="slides" aria-hidden="true">
           <div className="slide-bg">
-            <Image src={`${IMG}/cranes.webp`} alt="" fill sizes="100vw" priority style={{ objectPosition: "70% 50%" }} />
+            <Image src={`${IMG}/future-city.jpg`} alt="" fill sizes="100vw" priority style={{ objectPosition: "60% 45%" }} />
           </div>
         </div>
         <div className="hero-body">
